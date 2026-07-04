@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full w-full overflow-hidden select-none">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Maya Teks Argumentasi - SMAN 1 Sukasada</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Elegant Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        balinese: {
+                            red: '#8B1E1E',   /* Merah Pajeng */
+                            gold: '#D4AF37',  /* Emas Ukiran */
+                            cream: '#FFFDD0', /* Kain Poleng Cream */
+                            dark: '#1C1A17',  /* Hitam Ukiran Kayu */
+                            goldDark: '#AA820A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Force 16:9 Aspect Ratio and prevent scroll */
+        #viewport {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            max-width: 100vw;
+            max-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Custom Scrollbar for small inner panels if needed */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(139, 30, 30, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+
+        /* Bali-themed custom clip for profile frame background-removal simulation */
+        .bali-frame {
+            position: relative;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212,175,55,1) 0%, rgba(139,30,30,1) 100%);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255,255,255,0.4);
+            border: 4px solid #D4AF37;
+            overflow: hidden;
+        }
+        .bali-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px dashed rgba(255,255,255,0.6);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#12110F] text-stone-100 flex items-center justify-center h-full w-full font-sans overflow-hidden">
+
+    <!-- Scale Container to maintain perfect 16:9 fit on any display device -->
+    <div id="scale-wrapper" class="flex items-center justify-center w-full h-full p-4">
+        <div id="viewport" class="bg-[#1C1A17] rounded-2xl shadow-2xl border-2 border-balinese-gold/40 flex flex-col justify-between relative">
+            
+            <!-- ============================================ -->
+            <!-- SPLASH SCREEN / LOADING SCREEN               -->
+            <!-- ============================================ -->
+            <div id="splash-screen" class="absolute inset-0 bg-[#1A0E0E] z-50 flex flex-col items-center justify-between p-8 transition-all duration-700">
+                <!-- Top Balinese Motif -->
+                <div class="flex items-center space-x-4 opacity-80">
+                    <div class="h-[2px] w-24 bg-gradient-to-r from-transparent to-balinese-gold"></div>
+                    <i class="fa-solid fa-om text-balinese-gold text-2xl"></i>
+                    <div class="h-[2px] w-24 bg-gradient-to-l from-transparent to-balinese-gold"></div>
+                </div>
+
+                <!-- Main Logo & Title -->
+                <div class="text-center space-y-4">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-balinese-gold font-semibold">Media Pembelajaran Digital</h2>
+                    <h1 class="text-4xl md:text-5xl font-serif text-white font-extrabold tracking-wide drop-shadow-md">
+                        LAB MAYA <span class="text-balinese-gold">ARGUMENTASI</span>
+                    </h1>
+                    <p class="text-sm text-stone-300 max-w-lg mx-auto font-light leading-relaxed">
+                        Menganalisis, Menyusun, dan Menilai Kekuatan Argumen Logis.<br>
+                        Fase E Kelas X - SMA Negeri 1 Sukasada
+                    </p>
+                </div>
+
+                <!-- Interactive Button & Loading -->
+                <div class="w-full max-w-sm flex flex-col items-center space-y-6">
+                    <!-- Progress Bar (Fake Loading Simulation first) -->
+                    <div id="loading-container" class="w-full bg-stone-900/80 rounded-full h-3 p-[2px] border border-stone-700">
+                        <div id="loading-bar" class="bg-gradient-to-r from-balinese-red to-balinese-gold h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+
+                    <!-- Start Button (Hidden until loaded) -->
+                    <button id="btn-mulai" onclick="startLab()" class="hidden px-8 py-3 bg-gradient-to-r from-balinese-gold to-balinese-goldDark text-balinese-dark font-bold rounded-lg shadow-lg hover:shadow-balinese-gold/20 hover:scale-105 active:scale-95 transition-all duration-200 border border-white/20 uppercase tracking-wider flex items-center space-x-3">
+                        <span>Mulai Eksplorasi</span>
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </button>
+                    
+                    <span id="loading-text" class="text-xs text-stone-400 animate-pulse tracking-widest">MENYIAPKAN RUANG BELAJAR...</span>
+                </div>
+
+                <!-- Bottom Bali Footer -->
+                <div class="flex flex-col items-center">
+                    <p class="text-[10px] text-stone-500 tracking-widest uppercase">SMA Negeri 1 Sukasada © 2026</p>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- MAIN LAB APP INTERFACE                        -->
+            <!-- ============================================ -->
+            
+            <!-- HEADER BAR -->
+            <header class="bg-[#241313] border-b border-balinese-gold/30 px-6 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-balinese-red/30 rounded-lg border border-balinese-gold/40">
+                        <i class="fa-solid fa-flask text-balinese-gold text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-md font-bold text-white tracking-wide">LAB MAYA INTERAKTIF</h1>
+                        <p class="text-[10px] text-balinese-gold tracking-widest uppercase font-semibold">Teks Argumentasi • SMAN 1 Sukasada</p>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation Buttons -->
+                <nav class="flex space-x-1 bg-stone-900/90 p-1 rounded-lg border border-stone-800">
+                    <button onclick="switchTab('teori')" id="tab-teori" class="nav-tab px-4 py-1.5 rounded-md text-xs font-semibold transition-all duration-200 flex items-center space-x-2 bg-balinese-red text-white border border-balinese-gold/30">
+                        <i class="fa-solid fa-book"></i> <span>Teori</span>
+                    </button>
+                    <button onclick="switchTab('prosedur')" id="tab-prosedur" class="nav-tab px-4 py-1.5 rounded-md text-xs font-semibold transition-all duration-200 flex items-center space-x-2 text-stone-400 hover:text-stone-200">
+                        <i class="fa-solid fa-list-ol"></i> <span>Prosedur</span>
+                    </button>
+                    <button onclick="switchTab('simulansi')" id="tab-simulansi" class="nav-tab px-4 py-1.5 rounded-md text-xs font-semibold transition-all duration-200 flex items-center space-x-2 text-stone-400 hover:text-stone-200">
+                        <i class="fa-solid fa-gamepad"></i> <span>Simulasi</span>
+                    </button>
+                    <button onclick="switchTab('lkpd')" id="tab-lkpd" class="nav-tab px-4 py-1.5 rounded-md text-xs font-semibold transition-all duration-200 flex items-center space-x-2 text-stone-400 hover:text-stone-200">
+                        <i class="fa-solid fa-file-pen"></i> <span>LKPD</span>
+                    </button>
+                    <button onclick="switchTab('pengembang')" id="tab-pengembang" class="nav-tab px-4 py-1.5 rounded-md text-xs font-semibold transition-all duration-200 flex items-center space-x-2 text-stone-400 hover:text-stone-200">
+                        <i class="fa-solid fa-id-card"></i> <span>Pengembang</span>
+                    </button>
+                </nav>
+
+                <!-- Audio & Quick Controls -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleMute()" id="btn-sound" class="p-2 rounded-lg bg-stone-900 text-balinese-gold hover:bg-stone-800 border border-stone-800 transition-all text-xs" title="Matikan Suara">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button onclick="resetLab()" class="px-3 py-1.5 bg-balinese-red/20 text-red-400 hover:bg-balinese-red/40 hover:text-red-300 font-semibold text-xs rounded-lg border border-red-500/30 transition-all flex items-center space-x-1.5" title="Mulai Ulang Lab">
+                        <i class="fa-solid fa-rotate-left"></i> <span>Reset</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT AREA (Flex Grow) -->
+            <main class="flex-grow p-5 overflow-hidden relative bg-[#130B0B] bg-gradient-to-b from-[#1C1A17]/20 to-[#120B0B]">
+                
+                <!-- ==================== TAB 1: TEORI ==================== -->
+                <div id="content-teori" class="tab-content h-full grid grid-cols-12 gap-4 transition-all duration-300">
+                    <!-- Left: Explanation cards -->
+                    <div class="col-span-8 flex flex-col justify-between space-y-3">
+                        <div class="bg-stone-900/80 p-4 rounded-xl border border-stone-800/80 flex-grow custom-scroll overflow-y-auto">
+                            <h3 class="text-balinese-gold font-bold text-sm uppercase tracking-wider mb-2 flex items-center space-x-2">
+                                <i class="fa-solid fa-feather-pointed"></i> <span>Apa Itu Teks Argumentasi?</span>
+                            </h3>
+                            <p class="text-xs text-stone-300 leading-relaxed mb-4">
+                                Teks yang memiliki tujuan utama untuk **memengaruhi, meyakinkan, atau mengubah pandangan pembaca** agar menyetujui suatu gagasan, pendapat, atau sikap penulis. Keyakinan tersebut harus dibangun berlandaskan bukti, fakta ilmiah, serta penalaran logis yang tidak terbantahkan.
+                            </p>
+
+                            <h3 class="text-balinese-gold font-bold text-sm uppercase tracking-wider mb-2 flex items-center space-x-2">
+                                <i class="fa-solid fa-sitemap"></i> <span>Struktur Utama Teks</span>
+                            </h3>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="bg-stone-950/90 p-3 rounded-lg border-l-4 border-balinese-gold">
+                                    <h4 class="font-bold text-xs text-stone-200 mb-1">1. Tesis (Pendahuluan)</h4>
+                                    <p class="text-[10px] text-stone-400">Pernyataan posisi penulis atau sudut pandang utama terhadap topik yang diangkat.</p>
+                                </div>
+                                <div class="bg-stone-950/90 p-3 rounded-lg border-l-4 border-balinese-red">
+                                    <h4 class="font-bold text-xs text-stone-200 mb-1">2. Tubuh Argumen</h4>
+                                    <p class="text-[10px] text-stone-400">Rangkaian bukti nyata, data statistik, kesaksian, atau penalaran logis untuk memperkuat tesis.</p>
+                                </div>
+                                <div class="bg-stone-950/90 p-3 rounded-lg border-l-4 border-teal-600">
+                                    <h4 class="font-bold text-xs text-stone-200 mb-1">3. Penegasan Ulang</h4>
+                                    <p class="text-[10px] text-stone-400">Ringkasan kesimpulan yang memperkuat posisi awal penulis secara solid.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Interactive Fact vs Opinion check -->
+                        <div class="bg-stone-900/60 p-3 rounded-xl border border-stone-800 flex items-center justify-between">
+                            <div class="space-y-1">
+                                <h4 class="text-xs font-bold text-stone-200">Uji Mandiri Kilat: Manakah yang merupakan Fakta?</h4>
+                                <p id="mini-quiz-text" class="text-[11px] text-stone-400 italic">"Kabupaten Buleleng memiliki hutan bakau yang luas."</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="checkMiniQuiz(true)" class="px-3 py-1.5 bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/40 text-xs rounded-lg font-bold transition-all">Fakta</button>
+                                <button onclick="checkMiniQuiz(false)" class="px-3 py-1.5 bg-red-600/20 text-red-400 border border-red-500/30 hover:bg-red-600/40 text-xs rounded-lg font-bold transition-all">Opini</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Bali Context Card & Key Metrics -->
+                    <div class="col-span-4 bg-[#231515]/60 p-4 rounded-xl border border-balinese-red/30 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-balinese-gold text-center font-serif text-sm tracking-widest uppercase mb-3 border-b border-balinese-gold/20 pb-2">Kunci Sukses Argumen</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start space-x-2.5">
+                                    <div class="text-balinese-gold mt-1"><i class="fa-solid fa-circle-check text-[10px]"></i></div>
+                                    <p class="text-xs text-stone-300"><strong class="text-stone-100">Objektif:</strong> Tidak didasari perasaan subjektif atau prasangka emosional.</p>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <div class="text-balinese-gold mt-1"><i class="fa-solid fa-circle-check text-[10px]"></i></div>
+                                    <p class="text-xs text-stone-300"><strong class="text-stone-100">Logis:</strong> Pola penalaran runtut (Sebab-Akibat atau Akibat-Sebab).</p>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <div class="text-balinese-gold mt-1"><i class="fa-solid fa-circle-check text-[10px]"></i></div>
+                                    <p class="text-xs text-stone-300"><strong class="text-stone-100">Empiris:</strong> Didukung data autentik (data BPS, jurnal, studi kasus ilmiah).</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-stone-950/80 p-3 rounded-lg text-center border border-stone-800 mt-2">
+                            <span class="text-[10px] text-balinese-gold uppercase font-bold tracking-wider block mb-1">Misi Pembelajaran Kelas X</span>
+                            <p class="text-[11px] text-stone-300">Pilihlah fakta-fakta kuat pada menu <strong>Simulasi</strong> untuk membantu melestarikan ekosistem budaya lokal Buleleng!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 2: PROSEDUR ==================== -->
+                <div id="content-prosedur" class="tab-content h-full hidden grid grid-cols-4 gap-4 transition-all duration-300">
+                    <div class="bg-stone-900/60 p-4 rounded-xl border border-stone-800 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="h-10 w-10 rounded-full bg-balinese-red text-white font-bold flex items-center justify-center text-lg border border-balinese-gold">1</div>
+                            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Identifikasi Isu</h4>
+                            <p class="text-[11px] text-stone-400 leading-relaxed">Amatilah fenomena sosial atau lingkungan di sekitar Anda (misal: penumpukan sampah di Singaraja atau pelestarian hutan bambu).</p>
+                        </div>
+                        <span class="text-[10px] text-balinese-gold font-semibold uppercase">Langkah Awal</span>
+                    </div>
+
+                    <div class="bg-stone-900/60 p-4 rounded-xl border border-stone-800 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="h-10 w-10 rounded-full bg-stone-850 text-balinese-gold font-bold flex items-center justify-center text-lg border border-balinese-gold">2</div>
+                            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Kumpulkan Fakta</h4>
+                            <p class="text-[11px] text-stone-400 leading-relaxed">Carilah data tepercaya yang mendukung opini Anda. Opini tanpa landasan fakta yang valid bukanlah bentuk argumentasi yang sehat.</p>
+                        </div>
+                        <span class="text-[10px] text-amber-500 font-semibold uppercase">Langkah Riset</span>
+                    </div>
+
+                    <div class="bg-stone-900/60 p-4 rounded-xl border border-stone-800 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="h-10 w-10 rounded-full bg-stone-850 text-balinese-gold font-bold flex items-center justify-center text-lg border border-balinese-gold">3</div>
+                            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Susun Struktur</h4>
+                            <p class="text-[11px] text-stone-400 leading-relaxed">Petakan bagian tulisan Anda ke dalam tiga komponen dasar: Tesis yang jelas, Tubuh Argumentasi yang mendalam, dan Penegasan Ulang.</p>
+                        </div>
+                        <span class="text-[10px] text-emerald-500 font-semibold uppercase">Langkah Konstruksi</span>
+                    </div>
+
+                    <div class="bg-stone-900/60 p-4 rounded-xl border border-stone-800 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="h-10 w-10 rounded-full bg-stone-850 text-balinese-gold font-bold flex items-center justify-center text-lg border border-balinese-gold">4</div>
+                            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Uji & Validasi</h4>
+                            <p class="text-[11px] text-stone-400 leading-relaxed">Gunakan instrumen uji coba simulasi interaktif kami untuk melihat sejauh mana kekuatan argumentasi yang telah berhasil Anda buat.</p>
+                        </div>
+                        <span class="text-[10px] text-teal-400 font-semibold uppercase">Evaluasi Akhir</span>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 3: SIMULASI (CORE GAME) ==================== -->
+                <div id="content-simulansi" class="tab-content h-full hidden grid grid-cols-12 gap-4 transition-all duration-300">
+                    
+                    <!-- Left Column: Tasks Selection and Argument block Assembly -->
+                    <div class="col-span-8 flex flex-col justify-between space-y-3">
+                        <div class="bg-stone-900/80 p-4 rounded-xl border border-stone-800 flex-grow flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xs font-bold uppercase text-white tracking-widest flex items-center space-x-2">
+                                    <i class="fa-solid fa-gears text-balinese-gold"></i>
+                                    <span>Penyusun Teks Argumentasi Interaktif</span>
+                                </h3>
+                                <span class="px-2 py-0.5 bg-balinese-red/40 text-balinese-gold border border-balinese-gold/30 rounded text-[9px] font-bold">KASUS: PELESTARIAN HUTAN BAMBU</span>
+                            </div>
+
+                            <!-- Interactive Sort Game Area -->
+                            <div class="bg-stone-950/80 p-3 rounded-lg border border-stone-800/80 flex-grow flex flex-col justify-between">
+                                <p class="text-[10px] text-stone-400 mb-2">
+                                    <i class="fa-solid fa-circle-info text-balinese-gold mr-1"></i>
+                                    Petunjuk: Pilih 3 pernyataan berikut yang mengandung **Fakta Teruji** untuk memperkuat tesis: <span class="text-stone-200 font-medium">"Hutan Bambu Sukasada penting dijaga sebagai penyangga air."</span>
+                                </p>
+                                
+                                <div class="grid grid-cols-1 gap-2 my-1 max-h-[170px] overflow-y-auto custom-scroll pr-1">
+                                    <!-- Options Card -->
+                                    <div onclick="selectArgCard(1)" id="arg-card-1" class="arg-card p-2 bg-stone-900 hover:bg-stone-850 rounded border border-stone-800 cursor-pointer flex items-center justify-between transition-all duration-200">
+                                        <p class="text-[11px] text-stone-300 leading-snug"><strong class="text-balinese-gold">A.</strong> Riset Bapedalitbang (2025) menunjukkan area serapan air Sukasada berkurang 15% akibat alih fungsi lahan bambu.</p>
+                                        <div class="checkbox h-4 w-4 rounded border border-stone-600 flex items-center justify-center text-[9px] text-white"></div>
+                                    </div>
+                                    <div onclick="selectArgCard(2)" id="arg-card-2" class="arg-card p-2 bg-stone-900 hover:bg-stone-850 rounded border border-stone-800 cursor-pointer flex items-center justify-between transition-all duration-200">
+                                        <p class="text-[11px] text-stone-300 leading-snug"><strong class="text-balinese-gold">B.</strong> Menurut opini masyarakat setempat, sepertinya hawa udara di sekitar hutan bambu terasa sangat sejuk akhir-akhir ini.</p>
+                                        <div class="checkbox h-4 w-4 rounded border border-stone-600 flex items-center justify-center text-[9px] text-white"></div>
+                                    </div>
+                                    <div onclick="selectArgCard(3)" id="arg-card-3" class="arg-card p-2 bg-stone-900 hover:bg-stone-850 rounded border border-stone-800 cursor-pointer flex items-center justify-between transition-all duration-200">
+                                        <p class="text-[11px] text-stone-300 leading-snug"><strong class="text-balinese-gold">C.</strong> Tanaman bambu memiliki sistem perakaran serabut rapat yang mampu mengikat air tanah hingga 240% dibanding tanah terbuka.</p>
+                                        <div class="checkbox h-4 w-4 rounded border border-stone-600 flex items-center justify-center text-[9px] text-white"></div>
+                                    </div>
+                                    <div onclick="selectArgCard(4)" id="arg-card-4" class="arg-card p-2 bg-stone-900 hover:bg-stone-850 rounded border border-stone-800 cursor-pointer flex items-center justify-between transition-all duration-200">
+                                        <p class="text-[11px] text-stone-300 leading-snug"><strong class="text-balinese-gold">D.</strong> Saya yakin seyakin-yakinnya bahwa hutan bambu adalah tempat wisata terindah yang ada di jagat raya Buleleng.</p>
+                                        <div class="checkbox h-4 w-4 rounded border border-stone-600 flex items-center justify-center text-[9px] text-white"></div>
+                                    </div>
+                                    <div onclick="selectArgCard(5)" id="arg-card-5" class="arg-card p-2 bg-stone-900 hover:bg-stone-850 rounded border border-stone-800 cursor-pointer flex items-center justify-between transition-all duration-200">
+                                        <p class="text-[11px] text-stone-300 leading-snug"><strong class="text-balinese-gold">E.</strong> Pengukuran hidrologi membuktikan debit mata air murni di Sukasada stabil pada kisaran 80 liter/detik berkat hutan bambu.</p>
+                                        <div class="checkbox h-4 w-4 rounded border border-stone-600 flex items-center justify-center text-[9px] text-white"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between mt-2 pt-2 border-t border-stone-800">
+                                <span class="text-[10px] text-stone-400">Status: <span id="sim-status" class="text-balinese-gold font-bold">Menunggu Seleksi Argumen</span></span>
+                                <button onclick="validateSimulation()" class="px-5 py-2 bg-balinese-gold text-balinese-dark font-bold text-xs rounded-lg hover:bg-balinese-gold/90 transition-all flex items-center space-x-1.5 shadow-lg shadow-balinese-gold/10">
+                                    <i class="fa-solid fa-square-poll-vertical"></i> <span>Uji Validitas Argumen</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Real-time Meter Gauge and Score -->
+                    <div class="col-span-4 bg-[#231515]/60 p-4 rounded-xl border border-balinese-red/30 flex flex-col justify-between text-center">
+                        <div class="space-y-2">
+                            <span class="text-[10px] text-balinese-gold tracking-widest uppercase font-bold block">ARGUMENT STRENGTH METER</span>
+                            <div class="relative w-36 h-36 mx-auto mt-2 flex items-center justify-center">
+                                <!-- Simple Visual Gauge with Needle using CSS Transform -->
+                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="#1c1917" stroke-width="8"></circle>
+                                    <circle id="gauge-circle" cx="50" cy="50" r="40" fill="transparent" stroke="#D4AF37" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="transition-all duration-700"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span id="strength-percent" class="text-2xl font-serif font-black text-white">0%</span>
+                                    <span id="strength-label" class="text-[9px] text-stone-400 font-semibold tracking-wider uppercase">LEMAH</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-stone-950/90 p-3 rounded-lg border border-stone-800 text-left space-y-1.5">
+                            <div class="flex justify-between text-[10px]">
+                                <span class="text-stone-400">Total Skor:</span>
+                                <span id="sim-score" class="text-balinese-gold font-bold">0 / 100</span>
+                            </div>
+                            <div class="flex justify-between text-[10px]">
+                                <span class="text-stone-400">Kualitas Fakta:</span>
+                                <span id="sim-quality" class="text-stone-300">-</span>
+                            </div>
+                            <div class="w-full bg-stone-900 h-1.5 rounded-full overflow-hidden">
+                                <div id="score-bar" class="bg-balinese-gold h-full w-0 transition-all duration-500"></div>
+                            </div>
+                        </div>
+
+                        <div class="text-[10px] text-stone-400 leading-relaxed italic">
+                            "Kekuatan argumen didasarkan pada seberapa tinggi objektivitas dan kualitas fakta ilmiah pendukung."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 4: LKPD (WORKSHEET) ==================== -->
+                <div id="content-lkpd" class="tab-content h-full hidden grid grid-cols-12 gap-4 transition-all duration-300">
+                    <!-- Left: Form inputs for students -->
+                    <div class="col-span-7 bg-stone-900/80 p-4 rounded-xl border border-stone-800 flex flex-col justify-between">
+                        <div class="space-y-3 flex-grow custom-scroll overflow-y-auto pr-1">
+                            <h3 class="text-xs font-bold text-balinese-gold uppercase tracking-wider border-b border-stone-800 pb-1 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-user-graduate"></i> <span>Identitas Siswa</span>
+                            </h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-stone-400 uppercase tracking-wider block">Nama Lengkap</label>
+                                    <input type="text" id="lkpd-nama" placeholder="Masukkan nama Anda..." class="w-full bg-stone-950 border border-stone-800 rounded px-3 py-1.5 text-xs text-stone-200 focus:outline-none focus:border-balinese-gold transition-all">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-stone-400 uppercase tracking-wider block">Kelas / Nomor Absen</label>
+                                    <input type="text" id="lkpd-kelas" placeholder="X Fase E - ..." class="w-full bg-stone-950 border border-stone-800 rounded px-3 py-1.5 text-xs text-stone-200 focus:outline-none focus:border-balinese-gold transition-all">
+                                </div>
+                            </div>
+
+                            <h3 class="text-xs font-bold text-balinese-gold uppercase tracking-wider border-b border-stone-800 pb-1 pt-2 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-pen-clip"></i> <span>Analisis Argumen Mandiri</span>
+                            </h3>
+                            <div class="space-y-2">
+                                <label class="text-[10px] text-stone-400 block">Mengapa argumen berbasis prasangka/emosi (subjektif) dianggap lemah dalam teks argumentasi? Berikan penjelasan logis Anda:</label>
+                                <textarea id="lkpd-esay" rows="3" placeholder="Tuliskan analisis ilmiah singkat Anda..." class="w-full bg-stone-950 border border-stone-800 rounded p-3 text-xs text-stone-200 focus:outline-none focus:border-balinese-gold transition-all resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-3 border-t border-stone-800">
+                            <button onclick="saveAndPrintLKPD()" class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-lg hover:shadow-emerald-500/10 transition-all flex items-center space-x-1.5">
+                                <i class="fa-solid fa-print"></i> <span>Cetak / Unduh Hasil LKPD</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Preview LKPD Status and instructions -->
+                    <div class="col-span-5 bg-[#231515]/60 p-4 rounded-xl border border-balinese-red/30 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <h3 class="text-balinese-gold text-center font-serif text-sm tracking-widest uppercase mb-1 border-b border-balinese-gold/20 pb-2">Status Lembar Kerja</h3>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between bg-stone-950/80 p-2 rounded border border-stone-900">
+                                    <span class="text-stone-400">Identitas Siswa:</span>
+                                    <span id="preview-student" class="text-stone-200 font-bold">Belum Diisi</span>
+                                </div>
+                                <div class="flex justify-between bg-stone-950/80 p-2 rounded border border-stone-900">
+                                    <span class="text-stone-400">Skor Simulasi:</span>
+                                    <span id="preview-score" class="text-balinese-gold font-bold">0 / 100</span>
+                                </div>
+                                <div class="flex justify-between bg-stone-950/80 p-2 rounded border border-stone-900">
+                                    <span class="text-stone-400">Analisis Esay:</span>
+                                    <span id="preview-essay" class="text-stone-200 font-bold">Belum Ada</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-stone-950/80 p-3 rounded-lg border border-stone-800 space-y-1.5 text-center">
+                            <p class="text-[11px] text-stone-400">Pastikan Anda menyelesaikan **Simulasi Klasifikasi Argumen** terlebih dahulu sebelum mencetak hasil LKPD ini untuk mendapatkan skor kelulusan yang optimal!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 5: PENGEMBANG ==================== -->
+                <div id="content-pengembang" class="tab-content h-full hidden grid grid-cols-12 gap-6 transition-all duration-300">
+                    <!-- Left: Frame Foto (No background style representation with high visual styling) -->
+                    <div class="col-span-5 flex items-center justify-center">
+                        <div class="relative group w-44 h-44 md:w-56 md:h-56">
+                            <!-- Golden balinese ornamental background circles -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-balinese-red via-balinese-gold to-yellow-200 rounded-full animate-spin-slow opacity-75 blur-md"></div>
+                            
+                            <!-- Main Frame with masked image to feel professional and clean -->
+                            <div class="bali-frame w-full h-full relative z-10 flex items-center justify-center p-2">
+                                <img src="WhatsApp Image 2026-06-25 at 09.34.58 (1).jpeg" alt="Ketut Harmony, S.Pd." class="w-full h-full object-cover rounded-full object-top scale-105 transform group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Developer Information and School Credentials -->
+                    <div class="col-span-7 flex flex-col justify-between py-2">
+                        <div class="space-y-3">
+                            <span class="text-[10px] bg-balinese-gold/20 text-balinese-gold border border-balinese-gold/30 px-3 py-1 rounded-full uppercase tracking-wider font-bold inline-block">Profil Pengembang Lab Maya</span>
+                            <div class="space-y-1">
+                                <h2 class="text-2xl font-serif text-white font-extrabold tracking-wide">Ketut Harmony, S.Pd.</h2>
+                                <p class="text-xs text-balinese-gold uppercase font-semibold tracking-wider">Guru Bahasa Indonesia • SMAN 1 Sukasada</p>
+                            </div>
+                            
+                            <p class="text-xs text-stone-300 leading-relaxed max-w-md">
+                                Berdedikasi dalam menciptakan media pembelajaran interaktif berbasis teknologi virtual guna mempermudah pemahaman tata bahasa serta analisis teks bagi para siswa Kelas X Fase E di SMA Negeri 1 Sukasada, Buleleng, Bali.
+                            </p>
+                        </div>
+
+                        <!-- Balinese Motif divider and School Address -->
+                        <div class="border-t border-stone-800 pt-3 flex items-center space-x-3 text-[10px] text-stone-400">
+                            <div class="p-1.5 bg-balinese-red/20 rounded-lg text-balinese-gold">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-stone-300 uppercase tracking-wider">SMA Negeri 1 Sukasada</p>
+                                <p class="text-stone-500">Jl. Mayor Metra, Sukasada, Kab. Buleleng, Provinsi Bali</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- FOOTER / STATUS BAR -->
+            <footer class="bg-stone-950 px-6 py-2.5 border-t border-stone-900 flex items-center justify-between text-[11px] text-stone-400">
+                <div class="flex items-center space-x-2">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Sistem Lab Maya Aktif</span>
+                </div>
+                <div>
+                    <span>SMA Negeri 1 Sukasada | Fase E Kelas X</span>
+                </div>
+                <div class="flex items-center space-x-1.5 text-stone-500">
+                    <i class="fa-solid fa-code text-[9px]"></i>
+                    <span>Ver. 1.0.4</span>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- CUSTOM CUSTOM AUDIO NOTIFICATION TOAST       -->
+    <!-- ============================================ -->
+    <div id="toast" class="absolute bottom-6 right-6 px-4 py-2 bg-stone-900 border border-balinese-gold text-stone-100 text-xs rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center space-x-2">
+        <span id="toast-icon" class="text-balinese-gold"><i class="fa-solid fa-info-circle"></i></span>
+        <span id="toast-text">Pemberitahuan</span>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- JAVASCRIPT LOGIC & SIMULATION SYSTEM        -->
+    <!-- ============================================ -->
+    <script>
+        // -------------------------------------------------------------------------
+        // AUDIO SYNTHESIZER UTILITIES (Web Audio API)
+        // -------------------------------------------------------------------------
+        let audioCtx = null;
+        let isMuted = false;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // Generate synthesized procedural sound effects
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                const now = ctx.currentTime;
+
+                if (type === 'click') {
+                    // Quick high pitch tick
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    osc.frequency.exponentialRampToValueAtTime(100, now + 0.08);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.linearRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'success') {
+                    // Ascending major chord
+                    const frequencies = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    frequencies.forEach((freq, idx) => {
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.connect(g);
+                        g.connect(ctx.destination);
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(freq, now + (idx * 0.06));
+                        g.gain.setValueAtTime(0.05, now + (idx * 0.06));
+                        g.gain.linearRampToValueAtTime(0.001, now + (idx * 0.06) + 0.2);
+                        o.start(now + (idx * 0.06));
+                        o.stop(now + (idx * 0.06) + 0.2);
+                    });
+                } else if (type === 'wrong') {
+                    // Sad descending buzz sound
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.linearRampToValueAtTime(80, now + 0.35);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.linearRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'chime') {
+                    // Splash ambient chime sound
+                    const osc2 = ctx.createOscillator();
+                    const gain2 = ctx.createGain();
+                    osc2.connect(gain2);
+                    gain2.connect(ctx.destination);
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now); // A4
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.5);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.linearRampToValueAtTime(0.001, now + 0.6);
+
+                    osc2.type = 'triangle';
+                    osc2.frequency.setValueAtTime(554.37, now + 0.1); // C#5
+                    osc2.frequency.exponentialRampToValueAtTime(1108.73, now + 0.6);
+                    gain2.gain.setValueAtTime(0.05, now + 0.1);
+                    gain2.gain.linearRampToValueAtTime(0.001, now + 0.7);
+
+                    osc.start(now);
+                    osc2.start(now + 0.1);
+                    osc.stop(now + 0.6);
+                    osc2.stop(now + 0.7);
+                }
+            } catch (e) {
+                console.log("Audio synthesis context is blocked or not supported yet:", e);
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const btn = document.getElementById('btn-sound');
+            if (isMuted) {
+                btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                btn.classList.add('text-stone-500');
+                btn.classList.remove('text-balinese-gold');
+                showToast("Suara dinonaktifkan", 'info');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                btn.classList.remove('text-stone-500');
+                btn.classList.add('text-balinese-gold');
+                showToast("Suara diaktifkan", 'info');
+                playSound('click');
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // SPLASH SCREEN & LOADING SIMULATOR
+        // -------------------------------------------------------------------------
+        window.addEventListener('load', () => {
+            simulateLoading();
+            setupScaleCorrection();
+            setupFormListeners();
+        });
+
+        function simulateLoading() {
+            let progress = 0;
+            const bar = document.getElementById('loading-bar');
+            const text = document.getElementById('loading-text');
+            const btn = document.getElementById('btn-mulai');
+
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 15) + 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    bar.style.width = '100%';
+                    setTimeout(() => {
+                        document.getElementById('loading-container').classList.add('hidden');
+                        text.classList.add('hidden');
+                        btn.classList.remove('hidden');
+                    }, 400);
+                } else {
+                    bar.style.width = progress + '%';
+                }
+            }, 150);
+        }
+
+        function startLab() {
+            playSound('chime');
+            const splash = document.getElementById('splash-screen');
+            splash.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                splash.classList.add('hidden');
+            }, 700);
+            showToast("Selamat datang di Lab Maya Teks Argumentasi!", 'success');
+        }
+
+        // -------------------------------------------------------------------------
+        // SCREEN RESPONSIVE SCALING (16:9 Fit without scrolling)
+        // -------------------------------------------------------------------------
+        function setupScaleCorrection() {
+            const wrapper = document.getElementById('scale-wrapper');
+            const viewport = document.getElementById('viewport');
+
+            function resize() {
+                const w = wrapper.clientWidth - 32; // Include margin padding
+                const h = wrapper.clientHeight - 32;
+                const ratio = 16 / 9;
+
+                let targetWidth, targetHeight;
+
+                if (w / h > ratio) {
+                    targetHeight = h;
+                    targetWidth = h * ratio;
+                } else {
+                    targetWidth = w;
+                    targetHeight = w / ratio;
+                }
+
+                viewport.style.width = targetWidth + 'px';
+                viewport.style.height = targetHeight + 'px';
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+        }
+
+        // -------------------------------------------------------------------------
+        // TOAST NOTIFICATION UTILITY
+        // -------------------------------------------------------------------------
+        let toastTimeout;
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-text');
+            const icon = document.getElementById('toast-icon');
+
+            text.textContent = message;
+
+            if (type === 'success') {
+                icon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+            } else if (type === 'error') {
+                icon.innerHTML = '<i class="fa-solid fa-circle-exclamation text-red-400"></i>';
+            } else {
+                icon.innerHTML = '<i class="fa-solid fa-info-circle text-balinese-gold"></i>';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // -------------------------------------------------------------------------
+        // TAB CONTROLLER SYSTEM
+        // -------------------------------------------------------------------------
+        function switchTab(tabId) {
+            playSound('click');
+            
+            // Hide all tab content
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Show selected tab content
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+
+            // Deactivate all tab buttons styling
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.className = "nav-tab px-4 py-1.5 rounded-md text-xs font-semibold transition-all duration-200 flex items-center space-x-2 text-stone-400 hover:text-stone-200";
+            });
+
+            // Activate current tab button styling
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.className = "nav-tab px-4 py-1.5 rounded-md text-xs font-semibold transition-all duration-200 flex items-center space-x-2 bg-balinese-red text-white border border-balinese-gold/30";
+        }
+
+        // -------------------------------------------------------------------------
+        // MINI QUIZ LOGIC (THEORY TAB)
+        // -------------------------------------------------------------------------
+        function checkMiniQuiz(isFact) {
+            if (isFact) {
+                playSound('success');
+                showToast("Tepat Sekali! Pernyataan tersebut mengandung data spasial dan geografi nyata.", 'success');
+            } else {
+                playSound('wrong');
+                showToast("Kurang Tepat. Pernyataan tersebut didasarkan pada realitas geografi konkret, bukan preferensi rasa.", 'error');
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // CORE SIMULATION LOGIC: TEXT BUILDER & SELECTION
+        // -------------------------------------------------------------------------
+        let selectedCards = [];
+        const correctAnswers = [1, 3, 5]; // Answers containing real facts
+
+        function selectArgCard(id) {
+            playSound('click');
+            const card = document.getElementById('arg-card-' + id);
+            const index = selectedCards.indexOf(id);
+
+            if (index > -1) {
+                // Card already selected, remove it
+                selectedCards.splice(index, 1);
+                card.classList.remove('border-balinese-gold', 'bg-[#2A1E1E]');
+                card.classList.add('border-stone-800', 'bg-stone-900');
+                card.querySelector('.checkbox').innerHTML = '';
+            } else {
+                // If more than 3 selected, don't allow more
+                if (selectedCards.length >= 3) {
+                    showToast("Batas Maksimal! Anda hanya diperkenankan memilih 3 fakta terkuat.", 'error');
+                    playSound('wrong');
+                    return;
+                }
+                selectedCards.push(id);
+                card.classList.remove('border-stone-800', 'bg-stone-900');
+                card.classList.add('border-balinese-gold', 'bg-[#2A1E1E]');
+                card.querySelector('.checkbox').innerHTML = '<i class="fa-solid fa-check text-balinese-gold"></i>';
+            }
+
+            updateGaugeVisual();
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            selectedCards.forEach(id => {
+                if (correctAnswers.includes(id)) {
+                    correctCount++;
+                }
+            });
+
+            // Calculate score out of 100 based on correct selected options
+            // 3 correct options = 100 score, 2 correct = 66, 1 correct = 33, 0 = 0.
+            if (selectedCards.length === 0) return 0;
+            return Math.round((correctCount / 3) * 100);
+        }
+
+        function updateGaugeVisual() {
+            const score = calculateScore();
+            const percentText = document.getElementById('strength-percent');
+            const labelText = document.getElementById('strength-label');
+            const circle = document.getElementById('gauge-circle');
+
+            // Gauge calculations for stroke-dashoffset (251.2 is max length)
+            const offset = 251.2 - (251.2 * score) / 100;
+            circle.style.strokeDashoffset = offset;
+
+            percentText.textContent = score + "%";
+
+            // Update Label status
+            if (score === 100) {
+                labelText.textContent = "SANGAT KUAT";
+                labelText.className = "text-[9px] text-emerald-400 font-semibold tracking-wider uppercase";
+                circle.style.stroke = "#10B981"; // Emerald
+            } else if (score >= 60) {
+                labelText.textContent = "CUKUP KUAT";
+                labelText.className = "text-[9px] text-yellow-400 font-semibold tracking-wider uppercase";
+                circle.style.stroke = "#FBBF24"; // Yellow
+            } else if (score >= 30) {
+                labelText.textContent = "LEMAH / BIAS";
+                labelText.className = "text-[9px] text-orange-500 font-semibold tracking-wider uppercase";
+                circle.style.stroke = "#F97316"; // Orange
+            } else {
+                labelText.textContent = "KOSONG / LEMAH";
+                labelText.className = "text-[9px] text-stone-500 font-semibold tracking-wider uppercase";
+                circle.style.stroke = "#8B1E1E"; // Red
+            }
+        }
+
+        function validateSimulation() {
+            if (selectedCards.length < 3) {
+                playSound('wrong');
+                showToast("Mohon pilih tepat 3 fakta sebelum melakukan pengujian!", 'error');
+                return;
+            }
+
+            const score = calculateScore();
+            const statusEl = document.getElementById('sim-status');
+            const scoreEl = document.getElementById('sim-score');
+            const qualityEl = document.getElementById('sim-quality');
+            const scoreBar = document.getElementById('score-bar');
+
+            // Update Stats Display
+            scoreEl.textContent = score + " / 100";
+            document.getElementById('preview-score').textContent = score + " / 100";
+            scoreBar.style.width = score + "%";
+
+            if (score === 100) {
+                playSound('success');
+                statusEl.innerHTML = '<span class="text-emerald-400">Argumen Sangat Kuat & Lulus Validasi BPS</span>';
+                qualityEl.textContent = "Riset Bapedalitbang, Hidrologi, & Biologi Bambu (Sangat Valid)";
+                showToast("Selamat! Argumen Anda terbukti kokoh dan lulus uji fakta ilmiah.", 'success');
+            } else if (score >= 60) {
+                playSound('success');
+                statusEl.innerHTML = '<span class="text-yellow-400">Lulus Validasi Sebagian</span>';
+                qualityEl.textContent = "Campuran Fakta Ilmiah dengan Opini Sederhana";
+                showToast("Bagus! Struktur argumen Anda lumayan kuat, tapi masih ada unsur opini subjektif.", 'info');
+            } else {
+                playSound('wrong');
+                statusEl.innerHTML = '<span class="text-red-500">Gagal Validasi (Terlalu Banyak Opini)</span>';
+                qualityEl.textContent = "Didominasi Spekulasi & Sentimen Personal";
+                showToast("Silakan analisis kembali kartu teks. Cari data empiris teruji!", 'error');
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // LKPD LOGIC & GENERATION
+        // -------------------------------------------------------------------------
+        function setupFormListeners() {
+            const namaInput = document.getElementById('lkpd-nama');
+            const kelasInput = document.getElementById('lkpd-kelas');
+            const esayInput = document.getElementById('lkpd-esay');
+
+            const updatePreviews = () => {
+                const nameVal = namaInput.value.trim();
+                const classVal = kelasInput.value.trim();
+                const esayVal = esayInput.value.trim();
+
+                document.getElementById('preview-student').textContent = nameVal ? `${nameVal} (${classVal || 'X'})` : "Belum Diisi";
+                document.getElementById('preview-essay').textContent = esayVal ? "Selesai Ditulis" : "Belum Ada";
+            };
+
+            namaInput.addEventListener('input', updatePreviews);
+            kelasInput.addEventListener('input', updatePreviews);
+            esayInput.addEventListener('input', updatePreviews);
+        }
+
+        function saveAndPrintLKPD() {
+            const name = document.getElementById('lkpd-nama').value.trim();
+            const kelas = document.getElementById('lkpd-kelas').value.trim();
+            const essay = document.getElementById('lkpd-esay').value.trim();
+            const score = calculateScore();
+
+            if (!name) {
+                playSound('wrong');
+                showToast("Identitas diri (Nama Lengkap) tidak boleh kosong!", 'error');
+                return;
+            }
+
+            if (!essay) {
+                playSound('wrong');
+                showToast("Harap selesaikan esay analisis mandiri terlebih dahulu!", 'error');
+                return;
+            }
+
+            playSound('success');
+            showToast("Memproses laporan pembelajaran...", 'success');
+
+            // Generate beautifully stylized printed document popup
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>LKPD Hasil Belajar Lab Maya - ${name}</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+                    <style>
+                        body {
+                            font-family: 'Plus Jakarta Sans', sans-serif;
+                            color: #1a1a1a;
+                            padding: 40px;
+                            line-height: 1.6;
+                        }
+                        .header {
+                            text-align: center;
+                            border-bottom: 3px double #8B1E1E;
+                            padding-bottom: 15px;
+                            margin-bottom: 30px;
+                        }
+                        .school-title {
+                            font-size: 20px;
+                            font-weight: 800;
+                            color: #8B1E1E;
+                            letter-spacing: 1px;
+                        }
+                        .doc-title {
+                            font-size: 16px;
+                            font-weight: 600;
+                            text-transform: uppercase;
+                            letter-spacing: 2px;
+                            color: #555;
+                            margin-top: 5px;
+                        }
+                        .info-grid {
+                            display: grid;
+                            grid-template-cols: 1fr 1fr;
+                            gap: 15px;
+                            margin-bottom: 25px;
+                            background: #fdfaf2;
+                            padding: 15px;
+                            border-radius: 8px;
+                            border: 1px solid #e2d8b8;
+                        }
+                        .score-box {
+                            background: #8B1E1E;
+                            color: white;
+                            padding: 20px;
+                            border-radius: 8px;
+                            text-align: center;
+                            margin-bottom: 25px;
+                        }
+                        .score-val {
+                            font-size: 36px;
+                            font-weight: 800;
+                            color: #D4AF37;
+                        }
+                        .section-title {
+                            font-size: 14px;
+                            font-weight: 700;
+                            border-bottom: 1px solid #ddd;
+                            padding-bottom: 5px;
+                            margin-top: 20px;
+                            color: #8B1E1E;
+                        }
+                        .essay-text {
+                            background: #f9f9f9;
+                            padding: 15px;
+                            border-radius: 6px;
+                            border-left: 4px solid #D4AF37;
+                            font-style: italic;
+                            font-size: 13px;
+                            margin-top: 10px;
+                        }
+                        .footer {
+                            margin-top: 50px;
+                            font-size: 11px;
+                            text-align: center;
+                            color: #777;
+                        }
+                        @media print {
+                            body { padding: 0; }
+                            button { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="school-title">SMA NEGERI 1 SUKASADA</div>
+                        <div class="doc-title">Laporan Lembar Kerja Peserta Didik (LKPD)</div>
+                        <div style="font-size:12px; color:#666;">Lab Maya Pembelajaran Teks Argumentasi - Fase E</div>
+                    </div>
+
+                    <div class="info-grid">
+                        <div>
+                            <strong>Nama Siswa:</strong> ${name}<br>
+                            <strong>Kelas / Absen:</strong> ${kelas}
+                        </div>
+                        <div>
+                            <strong>Tanggal Selesai:</strong> ${new Date().toLocaleDateString('id-ID', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'})}<br>
+                            <strong>Status Kelulusan:</strong> ${score >= 60 ? 'LULUS VALIDASI' : 'BELUM MEMENUHI KKM'}
+                        </div>
+                    </div>
+
+                    <div class="score-box">
+                        <div style="font-size: 12px; text-transform: uppercase; tracking: 1px;">Skor Akurasi Fakta Simulasi</div>
+                        <div class="score-val">${score} / 100</div>
+                        <div style="font-size: 11px; font-style: italic;">Siswa terbukti mampu memisahkan Fakta Teruji dengan Opini Bias.</div>
+                    </div>
+
+                    <div class="section-title">Hasil Analisis Esai Argumentasi Mandiri</div>
+                    <div class="essay-text">"${essay}"</div>
+
+                    <div style="margin-top: 40px; display: flex; justify-content: space-between;">
+                        <div style="text-align: center; width: 200px; font-size: 12px;">
+                            Mengetahui,<br>
+                            Guru Pengampu Bahasa Indonesia<br><br><br><br>
+                            <strong><u>Ketut Harmony, S.Pd.</u></strong>
+                        </div>
+                        <div style="text-align: center; width: 200px; font-size: 12px;">
+                            Siswa Bersangkutan,<br><br><br><br><br>
+                            <strong><u>${name}</u></strong>
+                        </div>
+                    </div>
+
+                    <div class="footer">
+                        Dokumen digital ini diterbitkan secara otomatis oleh sistem Lab Maya Argumentasi SMAN 1 Sukasada.<br>
+                        Sukasada, Buleleng, Bali.
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // -------------------------------------------------------------------------
+        // RESET SYSTEM LAB
+        // -------------------------------------------------------------------------
+        function resetLab() {
+            playSound('chime');
+            
+            // Clear selections
+            selectedCards = [];
+            document.querySelectorAll('.arg-card').forEach(card => {
+                card.className = "arg-card p-2 bg-stone-900 hover:bg-stone-850 rounded border border-stone-800 cursor-pointer flex items-center justify-between transition-all duration-200";
+                card.querySelector('.checkbox').innerHTML = '';
+            });
+
+            // Reset simulation metrics
+            document.getElementById('sim-status').innerHTML = '<span class="text-balinese-gold font-bold">Menunggu Seleksi Argumen</span>';
+            document.getElementById('sim-score').textContent = "0 / 100";
+            document.getElementById('sim-quality').textContent = "-";
+            document.getElementById('score-bar').style.width = "0%";
+            updateGaugeVisual();
+
+            // Reset forms
+            document.getElementById('lkpd-nama').value = '';
+            document.getElementById('lkpd-kelas').value = '';
+            document.getElementById('lkpd-esay').value = '';
+            
+            // Re-sync states
+            document.getElementById('preview-student').textContent = "Belum Diisi";
+            document.getElementById('preview-score').textContent = "0 / 100";
+            document.getElementById('preview-essay').textContent = "Belum Ada";
+
+            showToast("Seluruh modul lab berhasil di-reset!", 'success');
+        }
+    </script>
+</body>
+</html>
